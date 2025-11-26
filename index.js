@@ -36,8 +36,8 @@ async function run() {
 
 
    
-         const productCollaction = client.db("product-DB").collection("products");
-         const importCollaction = client.db("product-DB").collection("imports");
+         const productCollection = client.db("product-DB").collection("products");
+         const importCollection = client.db("product-DB").collection("imports");
 
 
 
@@ -45,7 +45,7 @@ async function run() {
            //  post api
         app.post("/products", async(req, res) => {
           const newProduct = req.body;
-          const result = await productCollaction.insertOne(newProduct);
+          const result = await productCollection.insertOne(newProduct);
           res.send(result)
         })
 
@@ -55,7 +55,7 @@ async function run() {
 
         app.post("/imports", async(req, res) => {
           const newImport = req.body;
-          const result = await importCollaction.insertOne(newImport);
+          const result = await importCollection.insertOne(newImport);
           res.send(result)
         })
 
@@ -63,33 +63,33 @@ async function run() {
 
 
          app.get('/myImports', async(req, res) => {
-            const result = await importCollaction.find().toArray()
+            const result = await importCollection.find().toArray()
             res.send(result)
          })
 
          app.get('/myProducts/:email', async(req, res) => {
           const email = req.params.email;
-          const queary = {email}
-          const result = await productCollaction.find(queary).toArray()
+          const query = {email}
+          const result = await productCollection.find(query).toArray()
           res.send(result)
          })
 
         //  get api
         app.get("/products", async(req, res) => {
-          const result = await productCollaction.find().limit(6).toArray()
+          const result = await productCollection.find().limit(9).toArray()
           res.send(result)
         })
         //  get api
         app.get("/allProducts", async(req, res) => {
-          const result = await productCollaction.find().toArray()
+          const result = await productCollection.find().toArray()
           res.send(result)
         })
 
         //  get api
         app.get("/productsDetails/:id", async(req, res) => {
           const id = req.params.id;
-          const queary = {_id: new ObjectId(id)}
-          const result = await productCollaction.findOne(queary)
+          const query = {_id: new ObjectId(id)}
+          const result = await productCollection.findOne(query)
           res.send(result)
         })
 
@@ -97,15 +97,15 @@ async function run() {
         //  get api
         app.delete("/deleteImportProduct/:id", async(req, res) => {
           const id = req.params.id;
-          const queary = {_id: new ObjectId(id)}
-          const result = await importCollaction.deleteOne(queary)
+          const query = {_id: new ObjectId(id)}
+          const result = await importCollection.deleteOne(query)
           res.send(result)
         })
         //  get api
         app.delete("/deleteMyProduct/:id", async(req, res) => {
           const id = req.params.id;
-          const queary = {_id: new ObjectId(id)}
-          const result = await productCollaction.deleteOne(queary)
+          const query = {_id: new ObjectId(id)}
+          const result = await productCollection.deleteOne(query)
           res.send(result)
         })
 
@@ -118,7 +118,7 @@ app.put("/updateImportProduct/:id", async (req, res) => {
   const updateDoc = { $set: newImport };
 
   try {
-    const result = await productCollaction.updateOne(filter, updateDoc);
+    const result = await productCollection.updateOne(filter, updateDoc);
     res.send(result);
   } catch (err) {
     console.error(err);
